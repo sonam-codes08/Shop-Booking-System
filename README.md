@@ -33,4 +33,4 @@ Open `index.html` and edit the `SHOP` object at the top of the script (name, hou
 - Shop name, prices and timings in this demo are placeholders.
 
 ## Author
-Sonam, second-year BCA student.
+Sonam Sharma.
