@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickFix Mobile Repair – Booking & Replies</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202a;--mute:#5d6b78;--line:#dde2e8;--acc:#0f766e;--acc-ink:#fff;--s1:#e0e7ff;--s1i:#3730a3;--s2:#fef3c7;--s2i:#92400e;--s3:#d1fae5;--s3i:#065f46;--s4:#e5e7eb;--s4i:#374151;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--card:#18212a;--ink:#e8edf2;--mute:#9aa8b5;--line:#2b3742;--acc:#2dd4bf;--acc-ink:#04201d;--s1:#27306b;--s1i:#c7d2fe;--s2:#4a3a10;--s2i:#fde68a;--s3:#0f3d2e;--s3i:#a7f3d0;--s4:#2d3640;--s4i:#d1d5db;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1519;--card:#18212a;--ink:#e8edf2;--mute:#9aa8b5;--line:#2b3742;--acc:#2dd4bf;--acc-ink:#04201d;--s1:#27306b;--s1i:#c7d2fe;--s2:#4a3a10;--s2i:#fde68a;--s3:#0f3d2e;--s3i:#a7f3d0;--s4:#2d3640;--s4i:#d1d5db;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+header{background:var(--acc);color:var(--acc-ink);padding:22px 16px}
+header div,main{max-width:960px;margin:0 auto}
+h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:14px 16px 0;max-width:960px;margin:0 auto}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+main{padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:1.2rem}.mute{color:var(--mute);font-size:.92rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc);margin-top:0;padding:6px 10px;font-size:.85rem}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.st-0{background:var(--s1);color:var(--s1i)}.st-1{background:var(--s2);color:var(--s2i)}.st-2{background:var(--s3);color:var(--s3i)}.st-3{background:var(--s4);color:var(--s4i)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:160px}.bar select{width:auto}
+.faq{border-top:1px solid var(--line);padding:12px 0}.faq:first-of-type{border-top:0}
+.faq b{display:block}.faq p{margin:4px 0 6px}.hi{color:var(--mute)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.msg{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;margin-top:10px;font-size:.92rem}
+.empty{color:var(--mute);padding:14px 0}
+</style>
+</head>
+<body>
+<header><div><h1>QuickFix Mobile Repair</h1><p>Booking, status tracking and ready replies · near campus · 10 am–8 pm</p></div></header>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="book" aria-selected="true">1 · Book a repair</button>
+<button role="tab" data-t="track" aria-selected="false">2 · Tracker</button>
+<button role="tab" data-t="faq" aria-selected="false">3 · Replies (EN/हिं)</button>
+<button role="tab" data-t="prompt" aria-selected="false">4 · Reply prompt</button>
+</nav>
+<main>
+<section id="book" class="on"><div class="card">
+<h2>Repair booking form</h2><p class="mute">Works like the Google Form: every submission becomes a new row in the tracker with status “Received”.</p>
+<div class="grid">
+<div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+<div><label for="p">WhatsApp number</label><input id="p" inputmode="tel" autocomplete="tel"></div>
+<div><label for="d">Phone model</label><input id="d" placeholder="e.g. Redmi Note 11"></div>
+<div><label for="i">Problem</label><select id="i"><option>Cracked screen</option><option>Battery drains fast</option><option>Not charging</option><option>Water damage</option><option>Speaker / mic issue</option><option>Software / hanging</option><option>Other</option></select></div>
+</div>
+<label for="t">Notes (optional)</label><textarea id="t" rows="2"></textarea>
+<button class="btn" id="add">Submit booking</button>
+<div class="msg" id="bmsg" hidden></div>
+</div></section>
+
+<section id="track"><div class="card">
+<h2>Repair tracker (the Sheet)</h2><p class="mute">Move each repair through Received → In repair → Ready → Collected. A customer message is prepared at every step.</p>
+<div class="bar"><input id="q" placeholder="Search name, phone, model or ID"><select id="f"><option value="">All statuses</option></select><button class="btn alt" id="clr">Clear all</button></div>
+<div class="tw"><table><thead><tr><th>ID</th><th>Customer</th><th>Phone / issue</th><th>Booked</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="empty" id="none">No bookings yet. Add one in “Book a repair”.</div>
+<div class="msg" id="smsg" hidden></div>
+</div></section>
+
+<section id="faq"><div class="card">
+<h2>15 ready replies</h2><p class="mute">Copy and paste into WhatsApp. Edit the shop details at the top of the page script when they change.</p>
+<div class="bar"><input id="fq" placeholder="Search questions"><select id="fl"><option value="both">English + हिन्दी</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<div id="fl-list"></div>
+</div></section>
+
+<section id="prompt"><div class="card">
+<h2>Reusable prompt for new questions</h2><p class="mute">Paste this into Claude, then add the customer’s message at the end.</p>
+<pre id="pt"></pre><button class="btn alt" id="cp">Copy prompt</button>
+<h2 style="margin-top:20px">Example</h2>
+<div class="msg"><b>Customer:</b> Bhaiya, phone ka pattern lock bhool gaya, khologe kya?<br><br>
+<b>Reply (EN):</b> Hi! We can help with that. For safety we need proof that the phone is yours (bill, box or ID). Some locks can be removed without losing data, others need a reset. Bring it in and we’ll check for free. – QuickFix<br><br>
+<b>Reply (HI):</b> नमस्ते! हम मदद कर देंगे। सुरक्षा के लिए फ़ोन आपका है इसका सबूत (बिल, डिब्बा या ID) लाना होगा। कुछ लॉक डेटा बचाकर खुल जाते हैं, कुछ में रीसेट करना पड़ता है। फ़ोन लेकर आइए, जाँच फ़्री है। – QuickFix</div>
+</div></section>
+</main>
+
+<script>
+var SHOP={name:"QuickFix Mobile Repair",hours:"10 am–8 pm, Monday to Saturday",hoursHi:"सुबह 10 से रात 8 बजे, सोमवार से शनिवार",place:"opposite the main gate of the campus",placeHi:"कैंपस के मुख्य गेट के सामने"};
+var ST=["Received","In repair","Ready","Collected"];
+var STHI=["मिल गया","रिपेयर में","तैयार","ले लिया गया"];
+var $=function(i){return document.getElementById(i)};
+var store={g:function(){try{return JSON.parse(localStorage.getItem("qf-rows")||"[]")}catch(e){return mem}},s:function(v){mem=v;try{localStorage.setItem("qf-rows",JSON.stringify(v))}catch(e){}}};
+var mem=[];var rows=store.g();
+
+/* tabs */
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll("#tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)});}});
+
+/* tracker */
+var f=$("f");ST.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.textContent=s;f.appendChild(o)});
+function msgFor(r){var s=r.s,en,hi;
+if(s===0){en="Hi "+r.n+", we’ve received your "+r.d+" ("+r.i.toLowerCase()+"). Booking ID "+r.id+". We’ll update you after checking it.";hi="नमस्ते "+r.n+", आपका "+r.d+" हमें मिल गया है। बुकिंग ID "+r.id+"। जाँच के बाद हम आपको बताएँगे।"}
+else if(s===1){en="Hi "+r.n+", your "+r.d+" is now being repaired (ID "+r.id+"). We’ll message you when it’s ready.";hi="नमस्ते "+r.n+", आपका "+r.d+" अब रिपेयर में है (ID "+r.id+")। तैयार होते ही बताएँगे।"}
+else if(s===2){en="Good news "+r.n+"! Your "+r.d+" is ready (ID "+r.id+"). Please collect it between "+SHOP.hours+". Bring this ID.";hi=r.n+" जी, आपका "+r.d+" तैयार है (ID "+r.id+")। कृपया "+SHOP.hoursHi+" के बीच ले जाएँ, और यह ID साथ लाएँ।"}
+else{en="Thanks "+r.n+"! Collected: "+r.d+" (ID "+r.id+"). Your repair warranty starts today. Message us if anything feels off.";hi="धन्यवाद "+r.n+"! "+r.d+" (ID "+r.id+") आपको मिल गया। रिपेयर की वारंटी आज से शुरू है। कोई दिक्कत हो तो मैसेज करें."}
+return en+"\n\n"+hi}
+function render(){var q=$("q").value.toLowerCase(),fv=f.value,tb=$("rows");tb.textContent="";
+var list=rows.filter(function(r){return(!fv||r.s==fv)&&(!q||(r.n+r.p+r.d+r.id+r.i).toLowerCase().indexOf(q)>-1)});
+$("none").style.display=list.length?"none":"block";
+list.slice().reverse().forEach(function(r){var tr=document.createElement("tr");
+function td(t){var c=document.createElement("td");c.textContent=t;tr.appendChild(c);return c}
+td(r.id);td(r.n);var c=td(r.p+" · "+r.d+" · "+r.i);td(r.t);
+var sc=document.createElement("td"),pl=document.createElement("span");pl.className="pill st-"+r.s;pl.textContent=ST[r.s];sc.appendChild(pl);tr.appendChild(sc);
+var ac=document.createElement("td");
+if(r.s<3){var b=document.createElement("button");b.className="btn alt";b.textContent="→ "+ST[r.s+1];b.onclick=function(){r.s++;store.s(rows);showMsg(r);render()};ac.appendChild(b)}
+var m=document.createElement("button");m.className="btn alt";m.textContent="Message";m.style.marginLeft="6px";m.onclick=function(){showMsg(r)};ac.appendChild(m);
+tr.appendChild(ac);tb.appendChild(tr)})}
+function showMsg(r){var e=$("smsg");e.hidden=false;e.textContent="";var h=document.createElement("b");h.textContent="Message for "+r.n+" – "+ST[r.s]+" / "+STHI[r.s];e.appendChild(h);
+var p=document.createElement("div");p.style.whiteSpace="pre-wrap";p.style.margin="6px 0";p.textContent=msgFor(r);e.appendChild(p);e.appendChild(copyBtn(function(){return msgFor(r)}))}
+function copyBtn(get){var b=document.createElement("button");b.className="btn alt";b.textContent="Copy";b.onclick=function(){cp(get(),b)};return b}
+function cp(t,b){var o=b.textContent;function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent=o},1400)}
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok()})}else{fb(t);ok()}}
+function fb(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+$("q").oninput=render;f.onchange=render;
+$("clr").onclick=function(){if(rows.length&&confirm("Delete all bookings?")){rows=[];store.s(rows);$("smsg").hidden=true;render()}};
+
+/* booking */
+$("add").onclick=function(){var n=$("n").value.trim(),p=$("p").value.trim(),d=$("d").value.trim(),m=$("bmsg");
+if(!n||!p||!d){m.hidden=false;m.textContent="Please fill name, number and phone model.";return}
+var id="QF-"+String(rows.length+101);var now=new Date();
+var r={id:id,n:n,p:p,d:d,i:$("i").value,note:$("t").value.trim(),s:0,t:now.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+", "+now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})};
+rows.push(r);store.s(rows);["n","p","d","t"].forEach(function(k){$(k).value=""});
+m.hidden=false;m.textContent="Booked! ID "+id+". Open the Tracker tab to move it through the statuses.";showMsg(r);render()};
+
+/* replies */
+var FAQ=[
+["What are your opening hours?","आपकी दुकान कब खुलती है?","Hi! We’re open "+SHOP.hours+". Closed on Sundays.","नमस्ते! हम "+SHOP.hoursHi+" खुले रहते हैं। रविवार को बंद।"],
+["Where is the shop?","दुकान कहाँ है?","We’re "+SHOP.place+". Just walk in, no appointment needed.","हम "+SHOP.placeHi+" हैं। सीधे आ जाइए, अपॉइंटमेंट ज़रूरी नहीं।"],
+["How long does a screen replacement take?","स्क्रीन बदलने में कितना समय लगता है?","Most screens are done the same day, usually in 2 to 3 hours. Rare models may take 1 to 2 days to get the part.","ज़्यादातर स्क्रीन उसी दिन 2-3 घंटे में बदल जाती है। कुछ मॉडल का पार्ट मँगाना पड़े तो 1-2 दिन लग सकते हैं।"],
+["How much will it cost?","खर्च कितना आएगा?","Price depends on your model and the problem. Send the phone model and a photo of the issue and we’ll give you an estimate. Checking is free.","खर्च फ़ोन मॉडल और ख़राबी पर निर्भर करता है। मॉडल और ख़राबी की फ़ोटो भेजिए, हम अंदाज़ा बता देंगे। जाँच फ़्री है।"],
+["Do I need an appointment?","क्या अपॉइंटमेंट लेना ज़रूरी है?","No, walk-ins are welcome. To avoid waiting, fill the booking form and we’ll keep your slot ready.","नहीं, सीधे आ सकते हैं। इंतज़ार से बचना हो तो बुकिंग फ़ॉर्म भर दीजिए, हम आपका समय रख लेंगे।"],
+["Is my data safe during repair?","क्या मरम्मत में मेरा डेटा सुरक्षित रहेगा?","Yes. We don’t open your photos or chats. For software repairs we suggest a backup first, just in case.","जी हाँ। हम आपकी फ़ोटो या चैट नहीं खोलते। सॉफ़्टवेयर रिपेयर से पहले बैकअप ले लेना बेहतर रहता है।"],
+["Do you give a warranty?","क्या वारंटी मिलती है?","Yes, repairs come with a warranty on the part we replaced. Keep your bill. Physical damage and water damage are not covered.","जी हाँ, बदले हुए पार्ट पर वारंटी मिलती है। बिल संभालकर रखिए। टूट-फूट और पानी से हुए नुकसान पर वारंटी नहीं होती।"],
+["How much for a battery replacement?","बैटरी बदलने का क्या रेट है?","It depends on the model. Tell us your phone model and we’ll quote you. It usually takes about 30 to 60 minutes.","रेट मॉडल पर निर्भर है। अपना फ़ोन मॉडल बताइए, हम रेट बता देंगे। आमतौर पर 30-60 मिनट लगते हैं।"],
+["My phone fell in water. What should I do?","फ़ोन पानी में गिर गया, क्या करूँ?","Switch it off now and don’t charge it. Don’t use rice or a hair dryer. Bring it to us as soon as you can, the sooner the better.","फ़ोन तुरंत बंद कर दीजिए और चार्ज मत कीजिए। चावल या हेयर ड्रायर का इस्तेमाल मत कीजिए। जल्दी से जल्दी हमारे पास लाइए।"],
+["Is my phone ready yet?","मेरा फ़ोन तैयार हुआ क्या?","Please send your booking ID or the name you booked under and we’ll check the status for you right away.","कृपया अपनी बुकिंग ID या बुकिंग वाला नाम भेजिए, हम अभी स्टेटस बता देंगे।"],
+["How can I pay?","पेमेंट कैसे करें?","Cash and UPI (GPay, PhonePe, Paytm) are accepted. You pay when you collect the phone.","कैश और UPI (GPay, PhonePe, Paytm) चलता है। फ़ोन लेते समय पेमेंट कीजिए।"],
+["Do you use original parts?","क्या ओरिजिनल पार्ट लगाते हो?","We offer both original and good-quality compatible parts and tell you the difference and price before we start. You choose.","हमारे पास ओरिजिनल और अच्छी क्वालिटी के कम्पैटिबल दोनों पार्ट हैं। शुरू करने से पहले फ़र्क़ और दाम बता देते हैं। चुनाव आपका।"],
+["Can I get my phone repaired while I wait?","क्या मैं रुककर फ़ोन ठीक करवा सकता हूँ?","Yes, for quick jobs like screens, batteries and charging ports. Come before 5 pm for same-day service.","जी हाँ, स्क्रीन, बैटरी और चार्जिंग पोर्ट जैसे काम रुककर हो जाते हैं। उसी दिन के लिए शाम 5 बजे से पहले आइए।"],
+["Do you charge for checking the phone?","फ़ोन चेक करने का चार्ज लगता है?","No, diagnosis is free. You only pay if you decide to go ahead with the repair.","नहीं, जाँच फ़्री है। रिपेयर करवाने पर ही पैसे लगते हैं।"],
+["What should I bring when I come?","आते समय क्या लाना है?","Just the phone. If you have the bill or box, bring it. For collection, bring your booking ID. Please remove any screen lock PIN you’re not comfortable sharing, or tell us it.","बस फ़ोन लाइए। बिल या डिब्बा हो तो साथ ले आइए। फ़ोन लेने के लिए बुकिंग ID लाइए। स्क्रीन लॉक की जानकारी जो साझा न करना चाहें वह हटा दीजिए, या हमें बता दीजिए।"]
+];
+function rfaq(){var q=$("fq").value.toLowerCase(),l=$("fl").value,w=$("fl-list");w.textContent="";var n=0;
+FAQ.forEach(function(x,i){if(q&&(x.join(" ").toLowerCase().indexOf(q)<0))return;n++;
+var d=document.createElement("div");d.className="faq";
+function line(tag,t,cls){var e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;d.appendChild(e)}
+line("b",(i+1)+". "+(l==="hi"?x[1]:x[0])+(l==="both"?" / "+x[1]:""));
+if(l!=="hi")line("p","EN: "+x[2]);
+if(l!=="en")line("p","हिं: "+x[3],l==="both"?"hi":"");
+var bar=document.createElement("div");
+if(l!=="hi"){bar.appendChild(copyBtn(function(){return x[2]}));bar.lastChild.textContent="Copy EN"}
+if(l!=="en"){var b=copyBtn(function(){return x[3]});b.textContent="Copy हिं";b.style.marginLeft="6px";bar.appendChild(b)}
+d.appendChild(bar);w.appendChild(d)});
+if(!n){var e=document.createElement("div");e.className="empty";e.textContent="No matching questions.";w.appendChild(e)}}
+$("fq").oninput=rfaq;$("fl").onchange=rfaq;
+
+/* prompt */
+var PROMPT="You are the WhatsApp assistant for "+SHOP.name+", a small mobile repair shop near a college campus. Customers are mostly students.\n\nTONE: friendly, short and clear, like a helpful older brother or sister at the counter. Simple words. Max 3 sentences. At most one emoji. Sign off with – QuickFix.\n\nLANGUAGE: Write one reply in English and one in simple Hindi (Devanagari). If the customer wrote in Hinglish, still give both.\n\nSHOP FACTS: Open "+SHOP.hours+". Walk-ins welcome. Checking is free. Payment by cash or UPI. Warranty on replaced parts only, not on physical or water damage. Same-day service for screens and batteries if the phone arrives before 5 pm.\n\nRULES:\n1. Never invent prices, timings or policies. If you don’t know, say we’ll confirm after seeing the phone.\n2. For price questions, ask for the phone model and a photo of the problem.\n3. For lock or unlock requests, ask for proof of ownership.\n4. If the customer is upset, apologise once and offer to check their booking ID.\n5. End with the next step the customer should take.\n\nCUSTOMER MESSAGE:\n";
+$("pt").textContent=PROMPT+"[paste message here]";
+$("cp").onclick=function(){cp(PROMPT,$("cp"))};
+render();rfaq();
+</script>
+</body>
+</html>
